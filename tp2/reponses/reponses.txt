@@ -1,1 +1,9 @@
+Q1: 
+* J'ai d'abord installé l'AWS CLI, puis j'ai configuré mes identifiants avec la commande
+aws configure --profile esgi. 
+J'y ai saisi ma clé d'accès (aws_access_key_id), ma clé secrète (aws_secret_access_key) et la région de Paris (eu-west-3). 
+Les identifiants sont ainsi stockés dans le fichier ~/.aws/credentials, en dehors du projet, sous le profil
+esgi : aucune clé AWS n'apparaît dans mon code.
+
+*J'ai ensuite installé la librairie boto3 avec pip install boto3 et lancé le script create.py
 Q4: ...

@@ -78,6 +78,7 @@ Pour pouvoir créer la lambda, il va donc falloir d'abord créer un bucket S3, d
 
 ⚠️ **Aucune clé AWS ne doit apparaître dans le code ni dans le repo** : contrairement au TP1, on ne passe plus `aws_access_key_id` / `aws_secret_access_key` à la session. Les identifiants sont stockés dans le fichier `~/.aws/credentials` (en dehors du repo), sous un profil nommé `esgi`, et la session boto3 utilise ce profil (argument `profile_name`). **Une clé commitée = question non évaluée.**
 > 💡 Pour cette étape uniquement, **vous pouvez utiliser une IA pour vous aider à créer le fichier `~/.aws/credentials`** (format du fichier, commande `aws configure --profile esgi`). Ne collez jamais vos clés dans la conversation : saisissez-les vous-même dans le fichier ou dans la commande.
+
 2. En utilisant les bonnes méthodes boto3, **créer un bucket `esgi-paris-al-m2-iac-{username}-tp2`** (avec votre UserName en _minuscule_) et lui ajouter les tags :
 * `school = esgi`
 * `promotion = al-m2`
@@ -98,3 +99,33 @@ Lancer le code et vérifier sur AWS que les ressources ont bien été créées.
 
 
 **Partie A terminée - Aller voir l'enseignant à son bureau après avoir bien push votre code pour obtenir la suite**
+
+### Partie B
+
+**À partir de maintenant** : il est possible d'utiliser une IA pour la suite du TP. Cependant, la session doit être lancée depuis la racine du repo. Si vous utilisez un client en ligne, vous pouvez copier le contenu du fichier `AGENTS.md` comme contexte. L'agent ne répondra pas à des demandes comme "fais la question 2" : le but est de comprendre les questions et de demander à l'agent de faire exactement ce dont vous avez besoin. De plus l'agent vous posera souvent des questions pour s'assurer de votre compréhension.
+
+
+6. Maintenant que nous avons le code source disponible, il est possible de créer la lambda. **Modifier le script `create.py` pour créer une lambda avec** : 
+* FunctionName : `EsgiAlM2{UserName}Tp2Paris`
+* Role : `arn:aws:iam::815270442346:role/EsgiAlM2Lambda{UserName}Paris`
+* Handler : `<module>.<function>` (point d'entrée de la lambda : c'est un import Python, il faut le nom du fichier puis le nom de la fonction. Regarder dans le code source pour le trouver)
+* Runtime : Python 3.13
+* Code : Utiliser le zip sur S3 (avec les arguments S3Bucket et S3Key)
+* Tags : 
+    * `school = esgi`
+    * `promotion = al-m2`
+    * `user = {UserName}`
+
+**Lancer le script**.
+
+**Vérifier que la lambda marche en l'invoquant directement depuis la console web AWS, faire un screenshot, l'enregistrer sous `reponses/q6.png`**
+
+7. Que se passe-t-il si on relance le script ? **S'assurer que le code est idempotent** (ajouter une ligne dans `reponses.txt` pour dire que c'était déjà ok).
+
+8. On souhaite désormais créer une lambda à Francfort, en gardant un maximum du code existant. Avant de créer la lambda pour l'Allemagne, commencer par identifier les éléments variables d'une région à l'autre. **Créer un fichier de configuration pour stocker les éléments propres à Paris, modifier le code pour utiliser ce fichier de configuration en input du script**.
+
+Seules les informations propres à la région doivent être variabilisées.
+
+9. **Créer un fichier de configuration pour l'Allemagne** (le code source a été commit sur le repo). Lancer le script, vérifier que la lambda a bien été créée à Francfort. Ne pas essayer de lancer la lambda.
+
+**Partie B terminée - Aller voir l'enseignant à son bureau après avoir bien push votre code pour obtenir la suite**

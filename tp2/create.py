@@ -1,62 +1,17 @@
-import json
-import os
-import sys
-
-import boto3
-from botocore.exceptions import ClientError
-
-# Lecture du fichier de configuration passe en argument (ex : config/paris.json)
-with open(sys.argv[1], encoding="utf-8") as config_file:
-    config = json.load(config_file)
-
-# Lecture du fichier de configuration commun a toutes les regions
-with open("config/common.json", encoding="utf-8") as common_file:
-    common = json.load(common_file)
-
-# Elements propres a la region (issus du fichier de configuration)
-REGION = config["region"]
-LOCATION = config["location"]
-SOURCE_FILE = config["source_file"]
-
-# Elements communs a toutes les regions (issus du fichier de configuration commun)
-PROFILE = common["profile"]
-USERNAME = common["username"]
-ACCOUNT_ID = common["account_id"]
-HANDLER = common["handler"]
-RUNTIME = common["runtime"]
-TAGS = {**common["tags"], "user": USERNAME}
-
-# Noms des ressources
-BUCKET_NAME = f"esgi-{LOCATION.lower()}-al-m2-iac-{USERNAME.lower()}-tp2"
-OBJECT_KEY = os.path.basename(SOURCE_FILE)
-FUNCTION_NAME = f"EsgiAlM2{USERNAME}Tp2{LOCATION}"
-ROLE_ARN = f"arn:aws:iam::{ACCOUNT_ID}:role/EsgiAlM2Lambda{USERNAME}{LOCATION}"
-
-session = boto3.Session(profile_name=PROFILE, region_name=REGION)
-s3 = session.client("s3")
-lambda_client = session.client("lambda")
-
-
-def bucket_exists(bucket_name):
-    # head_bucket renvoie une erreur 404 si le bucket n'existe pas
-    try:
-        s3.head_bucket(Bucket=bucket_name)
-        return True
-    except ClientError as error:
-        if error.response["Error"]["Code"] == "404":
-            return False
-        raise
-
-
-def lambda_exists(function_name):
-    try:
-        lambda_client.get_function(FunctionName=function_name)
-        return True
-    except ClientError as error:
-        if error.response["Error"]["Code"] == "ResourceNotFoundException":
-            return False
-        raise
-
+from helpers import bucket_exists, lambda_exists
+from settings import (
+    BUCKET_NAME,
+    FUNCTION_NAME,
+    HANDLER,
+    OBJECT_KEY,
+    REGION,
+    ROLE_ARN,
+    RUNTIME,
+    SOURCE_FILE,
+    TAGS,
+    lambda_client,
+    s3,
+)
 
 # Creation du bucket uniquement s'il n'existe pas deja
 if not bucket_exists(BUCKET_NAME):

@@ -66,3 +66,12 @@ Variables de configuration communes à toutes les régions : le profil AWS, le u
 Elles sont stockées dans config/common.json, lu par create.py en plus du fichier de la région. 
 Le script ne contient plus de valeurs en dur, seulement les règles de nommage des ressources (bucket, lambda, rôle)
 Lancement sur Paris et Francfort sans erreur : voir reponses/captures/q10-create.png
+
+Q11 :
+En créant update.py, je me suis rendu compte que beaucoup d'éléments de create.py allaient
+être partagés avec update.py (lecture de la configuration, constantes, session, clients et fonctions de vérification d'existence). 
+Je les ai donc extraits dans settings.py (constantes, session et clients) et helpers.py (bucket_exists, lambda_exists), importés par les deux scripts.
+update.py modifie la configuration de la lambda si elle existe avec update_function_configuration (runtime, handler, rôle). 
+Le runtime a été passé à python3.14 dans config/common.json et appliqué aux deux environnements avec python update.py config/paris.json et python update.py config/frankfurt.json.
+Les deux lambdas sont en Python 3.14 dans la console 
+reponses/captures/q11-commandes.png , q11-runtime-paris.png, et q11-runtime-frankfurt.png

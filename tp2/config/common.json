@@ -5,6 +5,7 @@
     "runtime": "python3.14",
     "handler": "lambda_function.lambda_handler",
     "timeout": 10,
+    "source_file": "source_code/lambda_function.py",
     "tags": {
         "school": "esgi",
         "promotion": "al-m2"

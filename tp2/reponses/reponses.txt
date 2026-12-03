@@ -85,3 +85,15 @@ reponses/captures/q12-tiemout-problem.png (erreur avant)
 reponses/captures/q12-timeout-modifi_.png (timeout à 10 s).
 reponses/captures/q12-francfurt-ok.png (ok).
 
+
+Q13 :
+Les deux codes sources ne différaient que par le nom de la lambda Users appelée, et l'user id était écrit en dur. 
+J'ai créé un code source unique, source_code/lambda_function.py :
+l'user id est lu dans l'événement d'entrée (event["uid"]) et le nom de la lambda Users de la région est fourni par la variable d'environnement USERS_FUNCTION_NAME,
+définie par les scripts (EsgiAlM2Users{Location}).
+Les scripts zippent ce fichier unique et l'envoient sur S3 (upload_source_code dans helpers.py) : 
+create.py l'utilise pour créer la lambda, update.py pour mettre à jour sa configuration puis son code (update_function_code), avec une attente entre les deux mises à jour (waiter function_updated).
+Tests : Paris avec {"uid": "uid42"} -> {"age": 50}, Francfort avec {"uid": "uid1"} -> {"age": 45}. 
+Voir reponses/captures/q13-update-zips.png, q13-nouveau-test-paris.png et q13-francfurt-uid1.png.
+
+

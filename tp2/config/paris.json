@@ -1,5 +1,4 @@
 {
     "region": "eu-west-3",
-    "location": "Paris",
-    "source_file": "source_code/source_code_paris.zip"
+    "location": "Paris"
 }

@@ -1,5 +1,4 @@
 {
     "region": "eu-central-1",
-    "location": "Frankfurt",
-    "source_file": "source_code/source_code_frankfurt.zip"
+    "location": "Frankfurt"
 }

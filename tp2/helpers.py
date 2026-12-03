@@ -1,6 +1,10 @@
+import io
+import os
+import zipfile
+
 from botocore.exceptions import ClientError
 
-from settings import lambda_client, s3
+from settings import BUCKET_NAME, OBJECT_KEY, SOURCE_FILE, lambda_client, s3
 
 
 def bucket_exists(bucket_name):
@@ -23,3 +27,11 @@ def lambda_exists(function_name):
         if error.response["Error"]["Code"] == "ResourceNotFoundException":
             return False
         raise
+
+
+def upload_source_code():
+    # Creation du zip en memoire a partir du code source unique, puis depot sur S3
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.write(SOURCE_FILE, arcname=os.path.basename(SOURCE_FILE))
+    s3.put_object(Bucket=BUCKET_NAME, Key=OBJECT_KEY, Body=buffer.getvalue())

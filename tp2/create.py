@@ -1,6 +1,7 @@
-from helpers import bucket_exists, lambda_exists
+from helpers import bucket_exists, lambda_exists, upload_source_code
 from settings import (
     BUCKET_NAME,
+    ENVIRONMENT,
     FUNCTION_NAME,
     HANDLER,
     OBJECT_KEY,
@@ -34,8 +35,8 @@ s3.put_bucket_tagging(
 print(f"Tags appliques sur le bucket {BUCKET_NAME}")
 
 # Upload du code source de la lambda sur le bucket
-s3.upload_file(SOURCE_FILE, BUCKET_NAME, OBJECT_KEY)
-print(f"Fichier {SOURCE_FILE} uploade sous la cle {OBJECT_KEY}")
+upload_source_code()
+print(f"Fichier {SOURCE_FILE} zippe et uploade sous la cle {OBJECT_KEY}")
 
 # Creation de la lambda uniquement si elle n'existe pas deja
 if not lambda_exists(FUNCTION_NAME):
@@ -45,6 +46,7 @@ if not lambda_exists(FUNCTION_NAME):
         Handler=HANDLER,
         Runtime=RUNTIME,
         Timeout=TIMEOUT,
+        Environment=ENVIRONMENT,
         Code={"S3Bucket": BUCKET_NAME, "S3Key": OBJECT_KEY},
         Tags=TAGS,
     )

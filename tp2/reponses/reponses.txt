@@ -96,4 +96,15 @@ create.py l'utilise pour créer la lambda, update.py pour mettre à jour sa conf
 Tests : Paris avec {"uid": "uid42"} -> {"age": 50}, Francfort avec {"uid": "uid1"} -> {"age": 45}. 
 Voir reponses/captures/q13-update-zips.png, q13-nouveau-test-paris.png et q13-francfurt-uid1.png.
 
+Q14 :
+delete.py supprime toutes les ressources d'une région, dans l'ordre inverse de la création :
+d'abord la lambda (delete_function), puis le bucket. Un bucket doit être vide pour être
+supprimé, ses objets sont d'abord listés page par page (paginator list_objects_v2) et
+supprimés (delete_objects), puis le bucket est supprimé (delete_bucket). 
+Chaque suppression est précédée d'une vérification d'existence (lambda_exists, bucket_exists) :
+le script est idempotent.
 
+Test sur Francfort : python delete.py config/frankfurt.json supprime la lambda, 2 objets et le bucket
+un second lancement n'affiche que "rien a supprimer", sans erreur.
+
+Voir reponses/captures/q14-supression.png et q14-frankfurt-supprime.png (seule reste la lambda Tp1 du TP précédent).

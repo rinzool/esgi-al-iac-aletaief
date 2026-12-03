@@ -45,10 +45,18 @@ Au second lancement, create_function échoue avec ResourceConflictException
 Correction : comme pour le bucket, on vérifie son existence avec get_function avant de
 la créer (ResourceNotFoundException = elle n'existe pas).
 
-Q8 :
+Q8 : ( enonce francfort mais question creation de config pour Paris donc j'ai fait Paris )
 Éléments variables d'une région à l'autre : 
 la région AWS + le nom de la ville (présent dans les noms du bucket, de la lambda et du rôle) et le zip du code source par region. 
 Ils sont stockés dans config/paris.json 
 create.py maintenant lit ce fichier passé en argument (python create.py config/paris.json).
 
 Le reste (profil,username, runtime, handler, tags) est commun et reste dans le script.
+
+Q9 :
+Création de config/frankfurt.json (région eu-central-1, ville Frankfurt, zip source_code_frankfurt.zip). 
+Le script, inchangé, est lancé avec python create.py config/frankfurt.json : 
+le bucket esgi-frankfurt-al-m2-iac-aletaief-tp2 et la lambda EsgiAlM2ALetaiefTp2Frankfurt ont bien été créés à Francfort, avec le code
+appelant EsgiAlM2UsersFrankfurt (lambda non invoquée comme demandé).
+
+Voir reponses/captures/config-frankfurt.png et reponses/captures/s3-par-region.png.

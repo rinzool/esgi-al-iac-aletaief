@@ -7,9 +7,15 @@ USERNAME = "ALetaief"
 BUCKET_NAME = f"esgi-paris-al-m2-iac-{USERNAME.lower()}-tp2"
 SOURCE_FILE = "source_code/source_code_paris.zip"
 OBJECT_KEY = "source_code_paris.zip"
+FUNCTION_NAME = f"EsgiAlM2{USERNAME}Tp2Paris"
+ROLE_ARN = f"arn:aws:iam::815270442346:role/EsgiAlM2Lambda{USERNAME}Paris"
+HANDLER = "lambda_function.lambda_handler"
+RUNTIME = "python3.13"
+TAGS = {"school": "esgi", "promotion": "al-m2", "user": USERNAME}
 
 session = boto3.Session(profile_name=PROFILE, region_name=REGION)
 s3 = session.client("s3")
+lambda_client = session.client("lambda")
 
 
 def bucket_exists(bucket_name):
@@ -44,3 +50,13 @@ s3.put_bucket_tagging(
 
 # Upload du code source de la lambda sur le bucket
 s3.upload_file(SOURCE_FILE, BUCKET_NAME, OBJECT_KEY)
+
+# Creation de la lambda
+lambda_client.create_function(
+    FunctionName=FUNCTION_NAME,
+    Role=ROLE_ARN,
+    Handler=HANDLER,
+    Runtime=RUNTIME,
+    Code={"S3Bucket": BUCKET_NAME, "S3Key": OBJECT_KEY},
+    Tags=TAGS,
+)

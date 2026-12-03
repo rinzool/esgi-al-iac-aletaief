@@ -30,3 +30,11 @@ buckets du compte), ou un try/except sur BucketAlreadyOwnedByYou (on provoque
 l'erreur au lieu de vérifier avant) mais j'ai trouvé que cétait pas trop propre 
 
 Vérification dans la console AWS : voir reponses/capture/Upload.png
+
+Q6 :
+Le script crée la lambda EsgiAlM2ALetaiefTp2Paris avec create_function : rôle fourni,
+runtime python3.13, handler lambda_function.lambda_handler (fichier lambda_function.py,
+fonction lambda_handler), code récupéré depuis le zip sur S3 (S3Bucket / S3Key) et tags
+school, promotion, user.
+Invocation depuis la console : succès, réponse {"age": 50}.
+Voir reponses/captures/test-lambda.png.

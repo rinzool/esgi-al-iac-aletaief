@@ -15,6 +15,8 @@ from settings import (
     s3,
 )
 
+print(f"Creation des ressources dans {REGION}")
+
 # Creation du bucket uniquement s'il n'existe pas deja
 if not bucket_exists(BUCKET_NAME):
     s3.create_bucket(
@@ -50,6 +52,8 @@ if not lambda_exists(FUNCTION_NAME):
         Code={"S3Bucket": BUCKET_NAME, "S3Key": OBJECT_KEY},
         Tags=TAGS,
     )
+    # Attente que la lambda soit active (State = Active) avant toute modification
+    lambda_client.get_waiter("function_active_v2").wait(FunctionName=FUNCTION_NAME)
     print(f"Lambda {FUNCTION_NAME} creee dans {REGION}")
 else:
     print(f"Lambda {FUNCTION_NAME} deja existante")

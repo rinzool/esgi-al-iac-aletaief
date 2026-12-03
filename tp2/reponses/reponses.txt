@@ -1,3 +1,5 @@
+#---------------------------- Partie A ----------------------------
+
 Q1: 
 * J'ai d'abord installé l'AWS CLI, puis j'ai configuré mes identifiants avec la commande
 aws configure --profile esgi. 
@@ -11,7 +13,7 @@ Q2 :
 Le script crée le bucket esgi-paris-al-m2-iac-{username}-tp2 en eu-west-3
 (CreateBucketConfiguration / LocationConstraint), puis lui ajoute les tags
 school, promotion et user avec put_bucket_tagging.
-Vérification dans la console AWS : voir reponses/captures/Bucket.png et Tags-bucket.png
+Vérification dans la console AWS : voir reponses/captures/q2-Bucket.png et reponses/captures/q2-Tags-bucket.png
 
 Q3 : 
 J'ai ajouté au script l'upload du fichier source_code/source_code_paris.zip sur le
@@ -29,7 +31,9 @@ Autres solutions truvées : chercher le nom dans list_buckets (récupère tous l
 buckets du compte), ou un try/except sur BucketAlreadyOwnedByYou (on provoque
 l'erreur au lieu de vérifier avant) mais j'ai trouvé que cétait pas trop propre 
 
-Vérification dans la console AWS : voir reponses/capture/Upload.png
+Vérification dans la console AWS : voir reponses/captures/q5-Upload.png
+
+#---------------------------- Partie B ----------------------------
 
 Q6 :
 Le script crée la lambda EsgiAlM2ALetaiefTp2Paris avec create_function : rôle fourni,
@@ -37,7 +41,7 @@ runtime python3.13, handler lambda_function.lambda_handler (fichier lambda_funct
 fonction lambda_handler), code récupéré depuis le zip sur S3 (S3Bucket / S3Key) et tags
 school, promotion, user.
 Invocation depuis la console : succès, réponse {"age": 50}.
-Voir reponses/captures/test-lambda.png
+Voir reponses/captures/q6-test-lambda.png
 
 Q7 :
 Au second lancement, create_function échoue avec ResourceConflictException
@@ -59,7 +63,9 @@ Le script, inchangé, est lancé avec python create.py config/frankfurt.json :
 le bucket esgi-frankfurt-al-m2-iac-aletaief-tp2 et la lambda EsgiAlM2ALetaiefTp2Frankfurt ont bien été créés à Francfort, avec le code
 appelant EsgiAlM2UsersFrankfurt (lambda non invoquée comme demandé).
 
-Voir reponses/captures/config-frankfurt.png et reponses/captures/s3-par-region.png
+Voir reponses/captures/q9-config-frankfurt.png et reponses/captures/q9-s3-par-region.png
+
+#---------------------------- Partie C ----------------------------
 
 Q10 :
 Variables de configuration communes à toutes les régions : le profil AWS, le username, l'ID du compte, le runtime (python3.13), le handler (lambda_function.lambda_handler) et les tags school / promotion. 
@@ -82,8 +88,8 @@ J'ai ajouté "timeout": 10 dans config/common.json, exporté TIMEOUT dans settin
 Après python update.py config/paris.json et python update.py config/frankfurt.json, le timeout est de 10 s et la lambda de Francfort fonctionne (réponse {"age": 69})
 Captures intermédiaires : 
 reponses/captures/q12-tiemout-problem.png (erreur avant)
-reponses/captures/q12-timeout-modifi_.png (timeout à 10 s).
-reponses/captures/q12-francfurt-ok.png (ok).
+reponses/captures/q12-timeout-modifié.png (timeout à 10 s).
+reponses/captures/q12-frankfurt-ok.png (ok).
 
 
 Q13 :
@@ -108,3 +114,18 @@ Test sur Francfort : python delete.py config/frankfurt.json supprime la lambda, 
 un second lancement n'affiche que "rien a supprimer", sans erreur.
 
 Voir reponses/captures/q14-supression.png et q14-frankfurt-supprime.png (seule reste la lambda Tp1 du TP précédent).
+
+Q15 :
+Les logs via print() étaient déjà présents depuis le début dans les 3 scripts : chaque
+action (création, mise à jour, suppression) et chaque cas où la ressource existe déjà ou
+n'existe pas est affiché. L'idempotence était aussi déjà assurée par les vérifications
+d'existence (bucket_exists, lambda_exists) avant chaque action.
+En testant tous les états possibles des ressources sur AWS, j'ai ajouté les vérifications
+qui manquaient :
+- create.py attend que la lambda soit active après sa création (waiter function_active_v2),
+  sinon un update.py lancé juste après échoue (lambda en état Pending) ;
+- update.py attend la fin de chaque mise à jour (waiter function_updated), sinon deux
+  lancements successifs échouent avec ResourceConflictException ;
+- update.py vérifie que le bucket existe avant de mettre à jour le code source, sinon
+  l'upload échoue si le bucket a été supprimé.
+Les 3 scripts fonctionnent maintenant sans erreur quel que soit l'état des ressources :

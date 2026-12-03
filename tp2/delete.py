@@ -1,6 +1,8 @@
 from helpers import bucket_exists, lambda_exists
 from settings import BUCKET_NAME, FUNCTION_NAME, REGION, lambda_client, s3
 
+print(f"Suppression des ressources dans {REGION}")
+
 # Suppression de la lambda uniquement si elle existe
 if lambda_exists(FUNCTION_NAME):
     lambda_client.delete_function(FunctionName=FUNCTION_NAME)

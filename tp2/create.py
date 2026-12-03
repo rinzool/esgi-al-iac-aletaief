@@ -29,6 +29,16 @@ def bucket_exists(bucket_name):
         raise
 
 
+def lambda_exists(function_name):
+    try:
+        lambda_client.get_function(FunctionName=function_name)
+        return True
+    except ClientError as error:
+        if error.response["Error"]["Code"] == "ResourceNotFoundException":
+            return False
+        raise
+
+
 # Creation du bucket uniquement s'il n'existe pas deja
 if not bucket_exists(BUCKET_NAME):
     s3.create_bucket(
@@ -51,12 +61,13 @@ s3.put_bucket_tagging(
 # Upload du code source de la lambda sur le bucket
 s3.upload_file(SOURCE_FILE, BUCKET_NAME, OBJECT_KEY)
 
-# Creation de la lambda
-lambda_client.create_function(
-    FunctionName=FUNCTION_NAME,
-    Role=ROLE_ARN,
-    Handler=HANDLER,
-    Runtime=RUNTIME,
-    Code={"S3Bucket": BUCKET_NAME, "S3Key": OBJECT_KEY},
-    Tags=TAGS,
-)
+# Creation de la lambda uniquement si elle n'existe pas deja
+if not lambda_exists(FUNCTION_NAME):
+    lambda_client.create_function(
+        FunctionName=FUNCTION_NAME,
+        Role=ROLE_ARN,
+        Handler=HANDLER,
+        Runtime=RUNTIME,
+        Code={"S3Bucket": BUCKET_NAME, "S3Key": OBJECT_KEY},
+        Tags=TAGS,
+    )

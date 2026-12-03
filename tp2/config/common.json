@@ -1,0 +1,11 @@
+{
+    "profile": "esgi",
+    "username": "ALetaief",
+    "account_id": "815270442346",
+    "runtime": "python3.13",
+    "handler": "lambda_function.lambda_handler",
+    "tags": {
+        "school": "esgi",
+        "promotion": "al-m2"
+    }
+}

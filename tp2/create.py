@@ -9,21 +9,28 @@ from botocore.exceptions import ClientError
 with open(sys.argv[1], encoding="utf-8") as config_file:
     config = json.load(config_file)
 
+# Lecture du fichier de configuration commun a toutes les regions
+with open("config/common.json", encoding="utf-8") as common_file:
+    common = json.load(common_file)
+
 # Elements propres a la region (issus du fichier de configuration)
 REGION = config["region"]
 LOCATION = config["location"]
 SOURCE_FILE = config["source_file"]
 
-# Elements communs a toutes les regions
-PROFILE = "esgi"
-USERNAME = "ALetaief"
+# Elements communs a toutes les regions (issus du fichier de configuration commun)
+PROFILE = common["profile"]
+USERNAME = common["username"]
+ACCOUNT_ID = common["account_id"]
+HANDLER = common["handler"]
+RUNTIME = common["runtime"]
+TAGS = {**common["tags"], "user": USERNAME}
+
+# Noms des ressources
 BUCKET_NAME = f"esgi-{LOCATION.lower()}-al-m2-iac-{USERNAME.lower()}-tp2"
 OBJECT_KEY = os.path.basename(SOURCE_FILE)
 FUNCTION_NAME = f"EsgiAlM2{USERNAME}Tp2{LOCATION}"
-ROLE_ARN = f"arn:aws:iam::815270442346:role/EsgiAlM2Lambda{USERNAME}{LOCATION}"
-HANDLER = "lambda_function.lambda_handler"
-RUNTIME = "python3.13"
-TAGS = {"school": "esgi", "promotion": "al-m2", "user": USERNAME}
+ROLE_ARN = f"arn:aws:iam::{ACCOUNT_ID}:role/EsgiAlM2Lambda{USERNAME}{LOCATION}"
 
 session = boto3.Session(profile_name=PROFILE, region_name=REGION)
 s3 = session.client("s3")
@@ -57,21 +64,22 @@ if not bucket_exists(BUCKET_NAME):
         Bucket=BUCKET_NAME,
         CreateBucketConfiguration={"LocationConstraint": REGION},
     )
+    print(f"Bucket {BUCKET_NAME} cree dans {REGION}")
+else:
+    print(f"Bucket {BUCKET_NAME} deja existant")
 
 # Ajout des tags
 s3.put_bucket_tagging(
     Bucket=BUCKET_NAME,
     Tagging={
-        "TagSet": [
-            {"Key": "school", "Value": "esgi"},
-            {"Key": "promotion", "Value": "al-m2"},
-            {"Key": "user", "Value": USERNAME},
-        ]
+        "TagSet": [{"Key": key, "Value": value} for key, value in TAGS.items()]
     },
 )
+print(f"Tags appliques sur le bucket {BUCKET_NAME}")
 
 # Upload du code source de la lambda sur le bucket
 s3.upload_file(SOURCE_FILE, BUCKET_NAME, OBJECT_KEY)
+print(f"Fichier {SOURCE_FILE} uploade sous la cle {OBJECT_KEY}")
 
 # Creation de la lambda uniquement si elle n'existe pas deja
 if not lambda_exists(FUNCTION_NAME):
@@ -83,3 +91,6 @@ if not lambda_exists(FUNCTION_NAME):
         Code={"S3Bucket": BUCKET_NAME, "S3Key": OBJECT_KEY},
         Tags=TAGS,
     )
+    print(f"Lambda {FUNCTION_NAME} creee dans {REGION}")
+else:
+    print(f"Lambda {FUNCTION_NAME} deja existante")

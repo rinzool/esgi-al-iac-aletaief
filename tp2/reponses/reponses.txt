@@ -59,4 +59,10 @@ Le script, inchangé, est lancé avec python create.py config/frankfurt.json :
 le bucket esgi-frankfurt-al-m2-iac-aletaief-tp2 et la lambda EsgiAlM2ALetaiefTp2Frankfurt ont bien été créés à Francfort, avec le code
 appelant EsgiAlM2UsersFrankfurt (lambda non invoquée comme demandé).
 
-Voir reponses/captures/config-frankfurt.png et reponses/captures/s3-par-region.png.
+Voir reponses/captures/config-frankfurt.png et reponses/captures/s3-par-region.png
+
+Q10 :
+Variables de configuration communes à toutes les régions : le profil AWS, le username, l'ID du compte, le runtime (python3.13), le handler (lambda_function.lambda_handler) et les tags school / promotion. 
+Elles sont stockées dans config/common.json, lu par create.py en plus du fichier de la région. 
+Le script ne contient plus de valeurs en dur, seulement les règles de nommage des ressources (bucket, lambda, rôle)
+Lancement sur Paris et Francfort sans erreur : voir reponses/captures/q10-create.png

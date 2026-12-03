@@ -13,5 +13,20 @@ Le script crée le bucket esgi-paris-al-m2-iac-{username}-tp2 en eu-west-3
 school, promotion et user avec put_bucket_tagging.
 Vérification dans la console AWS : voir reponses/captures/Bucket.png et Tags-bucket.png
 
+Q3 : 
+J'ai ajouté au script l'upload du fichier source_code/source_code_paris.zip sur le
+bucket avec la méthode upload_file, sous la clé source_code_paris.zip
 
-Q4: ...
+Q4 : Au second lancement, create_bucket échoue avec l'erreur BucketAlreadyOwnedByYou
+("Your previous request to create the named bucket succeeded and you already own it") :
+le bucket existe déjà et le script essaie de le recréer.
+
+Q5 : 
+Avant de créer le bucket, le script appelle head_bucket : une erreur 404 signifie
+qu'il n'existe pas, on le crée alors ; sinon on passe.
+
+Autres solutions truvées : chercher le nom dans list_buckets (récupère tous les
+buckets du compte), ou un try/except sur BucketAlreadyOwnedByYou (on provoque
+l'erreur au lieu de vérifier avant) mais j'ai trouvé que cétait pas trop propre 
+
+Vérification dans la console AWS : voir reponses/capture/Upload.png

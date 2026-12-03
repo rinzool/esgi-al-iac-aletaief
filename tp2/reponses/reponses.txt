@@ -6,4 +6,12 @@ Les identifiants sont ainsi stockés dans le fichier ~/.aws/credentials, en deho
 esgi : aucune clé AWS n'apparaît dans mon code.
 
 *J'ai ensuite installé la librairie boto3 avec pip install boto3 et lancé le script create.py
+
+Q2 :
+Le script crée le bucket esgi-paris-al-m2-iac-{username}-tp2 en eu-west-3
+(CreateBucketConfiguration / LocationConstraint), puis lui ajoute les tags
+school, promotion et user avec put_bucket_tagging.
+Vérification dans la console AWS : voir reponses/captures/Bucket.png et Tags-bucket.png
+
+
 Q4: ...

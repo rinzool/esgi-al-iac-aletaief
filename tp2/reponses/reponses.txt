@@ -129,3 +129,16 @@ qui manquaient :
 - update.py vérifie que le bucket existe avant de mettre à jour le code source, sinon
   l'upload échoue si le bucket a été supprimé.
 Les 3 scripts fonctionnent maintenant sans erreur quel que soit l'état des ressources :
+
+Q16 :
+tests.py prend en argument le même fichier de configuration que les autres scripts
+(config/paris.json ou config/frankfurt.json, équivalent du env.paris.json de l'énoncé)
+et vérifie : que le bucket existe, que le code source est présent sur S3, que la lambda
+existe et qu'elle fonctionne (invocation avec {"uid": "uid42"} : pas de FunctionError et
+un âge entier en réponse). Les vérifications sont des helpers réutilisables dans
+helpers.py (bucket_exists, object_exists, lambda_exists, lambda_works) ; tests.py affiche
+la région et les ressources testées, puis chaque résultat avec print_result : OK en vert,
+KO en rouge. Le script ne plante jamais si une ressource est absente et se termine avec
+un code de sortie 1 si un test échoue, ce qui permet d'automatiser les tests.
+Paris : tout est OK ; Francfort (supprimé en Q14) : tout est KO.
+Voir reponses/captures/q16-tests.png

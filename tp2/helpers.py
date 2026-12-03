@@ -1,4 +1,5 @@
 import io
+import json
 import os
 import zipfile
 
@@ -27,6 +28,32 @@ def lambda_exists(function_name):
         if error.response["Error"]["Code"] == "ResourceNotFoundException":
             return False
         raise
+
+
+def object_exists(bucket_name, object_key):
+    # head_object renvoie une erreur 404 si l'objet (ou le bucket) n'existe pas
+    try:
+        s3.head_object(Bucket=bucket_name, Key=object_key)
+        return True
+    except ClientError as error:
+        if error.response["Error"]["Code"] in ("404", "NoSuchKey", "NoSuchBucket"):
+            return False
+        raise
+
+
+def lambda_works(function_name, uid):
+    # Invocation de la lambda avec un user id : elle doit repondre sans erreur avec un age entier
+    try:
+        response = lambda_client.invoke(
+            FunctionName=function_name,
+            Payload=json.dumps({"uid": uid}),
+        )
+    except ClientError:
+        return False
+    if "FunctionError" in response:
+        return False
+    content = json.loads(response["Payload"].read().decode())
+    return isinstance(content, dict) and isinstance(content.get("age"), int)
 
 
 def upload_source_code():

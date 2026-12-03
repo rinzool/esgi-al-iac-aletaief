@@ -44,3 +44,11 @@ Au second lancement, create_function échoue avec ResourceConflictException
 ("Function already exist: EsgiAlM2ALetaiefTp2Paris") : la lambda existe déjà.
 Correction : comme pour le bucket, on vérifie son existence avec get_function avant de
 la créer (ResourceNotFoundException = elle n'existe pas).
+
+Q8 :
+Éléments variables d'une région à l'autre : 
+la région AWS + le nom de la ville (présent dans les noms du bucket, de la lambda et du rôle) et le zip du code source par region. 
+Ils sont stockés dans config/paris.json 
+create.py maintenant lit ce fichier passé en argument (python create.py config/paris.json).
+
+Le reste (profil,username, runtime, handler, tags) est commun et reste dans le script.

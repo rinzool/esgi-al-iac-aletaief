@@ -1,14 +1,26 @@
+import json
+import os
+import sys
+
 import boto3
 from botocore.exceptions import ClientError
 
-REGION = "eu-west-3"
+# Lecture du fichier de configuration passe en argument (ex : config/paris.json)
+with open(sys.argv[1], encoding="utf-8") as config_file:
+    config = json.load(config_file)
+
+# Elements propres a la region (issus du fichier de configuration)
+REGION = config["region"]
+LOCATION = config["location"]
+SOURCE_FILE = config["source_file"]
+
+# Elements communs a toutes les regions
 PROFILE = "esgi"
 USERNAME = "ALetaief"
-BUCKET_NAME = f"esgi-paris-al-m2-iac-{USERNAME.lower()}-tp2"
-SOURCE_FILE = "source_code/source_code_paris.zip"
-OBJECT_KEY = "source_code_paris.zip"
-FUNCTION_NAME = f"EsgiAlM2{USERNAME}Tp2Paris"
-ROLE_ARN = f"arn:aws:iam::815270442346:role/EsgiAlM2Lambda{USERNAME}Paris"
+BUCKET_NAME = f"esgi-{LOCATION.lower()}-al-m2-iac-{USERNAME.lower()}-tp2"
+OBJECT_KEY = os.path.basename(SOURCE_FILE)
+FUNCTION_NAME = f"EsgiAlM2{USERNAME}Tp2{LOCATION}"
+ROLE_ARN = f"arn:aws:iam::815270442346:role/EsgiAlM2Lambda{USERNAME}{LOCATION}"
 HANDLER = "lambda_function.lambda_handler"
 RUNTIME = "python3.13"
 TAGS = {"school": "esgi", "promotion": "al-m2", "user": USERNAME}

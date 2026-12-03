@@ -75,3 +75,13 @@ update.py modifie la configuration de la lambda si elle existe avec update_funct
 Le runtime a été passé à python3.14 dans config/common.json et appliqué aux deux environnements avec python update.py config/paris.json et python update.py config/frankfurt.json.
 Les deux lambdas sont en Python 3.14 dans la console 
 reponses/captures/q11-commandes.png , q11-runtime-paris.png, et q11-runtime-frankfurt.png
+
+Q12 :
+La lambda de Francfort échouait avec Sandbox.Timedout ("Task timed out after 3.00seconds")
+J'ai ajouté "timeout": 10 dans config/common.json, exporté TIMEOUT dans settings.py et utilisé ce paramètre dans update.py et create.py
+Après python update.py config/paris.json et python update.py config/frankfurt.json, le timeout est de 10 s et la lambda de Francfort fonctionne (réponse {"age": 69})
+Captures intermédiaires : 
+reponses/captures/q12-tiemout-problem.png (erreur avant)
+reponses/captures/q12-timeout-modifi_.png (timeout à 10 s).
+reponses/captures/q12-francfurt-ok.png (ok).
+

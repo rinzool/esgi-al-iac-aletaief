@@ -23,6 +23,7 @@ USERNAME = common["username"]
 ACCOUNT_ID = common["account_id"]
 HANDLER = common["handler"]
 RUNTIME = common["runtime"]
+TIMEOUT = common["timeout"]
 TAGS = {**common["tags"], "user": USERNAME}
 
 # Noms des ressources

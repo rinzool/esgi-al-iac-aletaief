@@ -4,6 +4,7 @@
     "account_id": "815270442346",
     "runtime": "python3.14",
     "handler": "lambda_function.lambda_handler",
+    "timeout": 10,
     "tags": {
         "school": "esgi",
         "promotion": "al-m2"

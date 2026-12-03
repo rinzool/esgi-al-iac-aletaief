@@ -9,6 +9,7 @@ from settings import (
     RUNTIME,
     SOURCE_FILE,
     TAGS,
+    TIMEOUT,
     lambda_client,
     s3,
 )
@@ -43,6 +44,7 @@ if not lambda_exists(FUNCTION_NAME):
         Role=ROLE_ARN,
         Handler=HANDLER,
         Runtime=RUNTIME,
+        Timeout=TIMEOUT,
         Code={"S3Bucket": BUCKET_NAME, "S3Key": OBJECT_KEY},
         Tags=TAGS,
     )

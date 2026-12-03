@@ -58,13 +58,13 @@ python tests.py config/paris.json
 Le script crée le bucket `esgi-paris-al-m2-iac-{username}-tp2` en `eu-west-3` (`CreateBucketConfiguration` / `LocationConstraint`), puis lui ajoute les tags `school`, `promotion` et `user` avec `put_bucket_tagging`.
 
 <p align="center">
-  <img src="captures/q2-Bucket.png" alt="Bucket esgi-paris-al-m2-iac-aletaief-tp2 créé dans la région Paris (eu-west-3)" width="800">
+  <img src="captures/q2-Bucket.png" alt="Bucket esgi-paris-al-m2-iac-aletaief-tp2 créé dans la région Paris (eu-west-3)" width="100%">
   <br>
   <em>Bucket esgi-paris-al-m2-iac-aletaief-tp2 créé dans la région Paris (eu-west-3)</em>
 </p>
 
 <p align="center">
-  <img src="captures/q2-Tags-bucket.png" alt="Tags school, promotion et user appliqués sur le bucket" width="800">
+  <img src="captures/q2-Tags-bucket.png" alt="Tags school, promotion et user appliqués sur le bucket" width="100%">
   <br>
   <em>Tags school, promotion et user appliqués sur le bucket</em>
 </p>
@@ -87,7 +87,7 @@ Autres solutions trouvées :
 - un `try/except` sur `BucketAlreadyOwnedByYou` : on provoque l'erreur au lieu de vérifier avant, ce que j'ai trouvé moins propre.
 
 <p align="center">
-  <img src="captures/q5-Upload.png" alt="Fichier source_code_paris.zip présent dans le bucket après relance du script sans erreur" width="800">
+  <img src="captures/q5-Upload.png" alt="Fichier source_code_paris.zip présent dans le bucket après relance du script sans erreur" width="100%">
   <br>
   <em>Fichier source_code_paris.zip présent dans le bucket après relance du script sans erreur</em>
 </p>
@@ -111,7 +111,7 @@ Le script crée la lambda `EsgiAlM2ALetaiefTp2Paris` avec `create_function` :
 Invocation depuis la console : succès, réponse `{"age": 50}`.
 
 <p align="center">
-  <img src="captures/q6-test-lambda.png" alt="Invocation de la lambda Paris depuis la console : Status Succeeded, réponse {&quot;age&quot;: 50}" width="800">
+  <img src="captures/q6-test-lambda.png" alt="Invocation de la lambda Paris depuis la console : Status Succeeded, réponse {&quot;age&quot;: 50}" width="100%">
   <br>
   <em>Invocation de la lambda Paris depuis la console : Status Succeeded, réponse {"age": 50}</em>
 </p>
@@ -141,13 +141,13 @@ Création de `config/frankfurt.json` (région `eu-central-1`, ville `Frankfurt`,
 Le script, inchangé, est lancé avec `python create.py config/frankfurt.json` : le bucket `esgi-frankfurt-al-m2-iac-aletaief-tp2` et la lambda `EsgiAlM2ALetaiefTp2Frankfurt` ont bien été créés à Francfort, avec le code appelant `EsgiAlM2UsersFrankfurt` (lambda non invoquée comme demandé).
 
 <p align="center">
-  <img src="captures/q9-config-frankfurt.png" alt="Lambda EsgiAlM2ALetaiefTp2Frankfurt créée dans la région Europe (Frankfurt)" width="800">
+  <img src="captures/q9-config-frankfurt.png" alt="Lambda EsgiAlM2ALetaiefTp2Frankfurt créée dans la région Europe (Frankfurt)" width="100%">
   <br>
   <em>Lambda EsgiAlM2ALetaiefTp2Frankfurt créée dans la région Europe (Frankfurt)</em>
 </p>
 
 <p align="center">
-  <img src="captures/q9-s3-par-region.png" alt="Les deux buckets, chacun dans sa région : eu-central-1 et eu-west-3" width="800">
+  <img src="captures/q9-s3-par-region.png" alt="Les deux buckets, chacun dans sa région : eu-central-1 et eu-west-3" width="100%">
   <br>
   <em>Les deux buckets, chacun dans sa région : eu-central-1 et eu-west-3</em>
 </p>
@@ -163,7 +163,7 @@ Variables de configuration communes à toutes les régions : le profil AWS, le u
 Elles sont stockées dans `config/common.json`, lu par `create.py` en plus du fichier de la région. Le script ne contient plus de valeurs en dur, seulement les règles de nommage des ressources (bucket, lambda, rôle).
 
 <p align="center">
-  <img src="captures/q10-create.png" alt="Lancement de create.py sur Paris et Francfort sans erreur : toutes les ressources existent déjà" width="800">
+  <img src="captures/q10-create.png" alt="Lancement de create.py sur Paris et Francfort sans erreur : toutes les ressources existent déjà" width="100%">
   <br>
   <em>Lancement de create.py sur Paris et Francfort sans erreur : toutes les ressources existent déjà</em>
 </p>
@@ -183,19 +183,19 @@ python update.py config/frankfurt.json
 ```
 
 <p align="center">
-  <img src="captures/q11-commandes.png" alt="Mise à jour des deux lambdas en python3.14 avec update.py" width="800">
+  <img src="captures/q11-commandes.png" alt="Mise à jour des deux lambdas en python3.14 avec update.py" width="100%">
   <br>
   <em>Mise à jour des deux lambdas en python3.14 avec update.py</em>
 </p>
 
 <p align="center">
-  <img src="captures/q11-runtime-paris.png" alt="Lambda Paris : runtime Python 3.14" width="800">
+  <img src="captures/q11-runtime-paris.png" alt="Lambda Paris : runtime Python 3.14" width="100%">
   <br>
   <em>Lambda Paris : runtime Python 3.14</em>
 </p>
 
 <p align="center">
-  <img src="captures/q11-runtime-frankfurt.png" alt="Lambda Francfort : runtime Python 3.14" width="800">
+  <img src="captures/q11-runtime-frankfurt.png" alt="Lambda Francfort : runtime Python 3.14" width="100%">
   <br>
   <em>Lambda Francfort : runtime Python 3.14</em>
 </p>
@@ -207,19 +207,19 @@ La lambda de Francfort échouait avec `Sandbox.Timedout` ("Task timed out after 
 J'ai ajouté `"timeout": 10` dans `config/common.json`, exporté `TIMEOUT` dans `settings.py` et utilisé ce paramètre dans `update.py` et `create.py`. Après `python update.py config/paris.json` et `python update.py config/frankfurt.json`, le timeout est de 10 s et la lambda de Francfort fonctionne (réponse `{"age": 69}`).
 
 <p align="center">
-  <img src="captures/q12-tiemout-problem.png" alt="Avant : la lambda Francfort échoue avec Sandbox.Timedout après 3 secondes" width="800">
+  <img src="captures/q12-tiemout-problem.png" alt="Avant : la lambda Francfort échoue avec Sandbox.Timedout après 3 secondes" width="100%">
   <br>
   <em>Avant : la lambda Francfort échoue avec Sandbox.Timedout après 3 secondes</em>
 </p>
 
 <p align="center">
-  <img src="captures/q12-timeout-modifié.png" alt="Configuration générale de la lambda : timeout passé à 10 secondes" width="800">
+  <img src="captures/q12-timeout-modifié.png" alt="Configuration générale de la lambda : timeout passé à 10 secondes" width="100%">
   <br>
   <em>Configuration générale de la lambda : timeout passé à 10 secondes</em>
 </p>
 
 <p align="center">
-  <img src="captures/q12-frankfurt-ok.png" alt="Après : la lambda Francfort répond {&quot;age&quot;: 69}" width="800">
+  <img src="captures/q12-frankfurt-ok.png" alt="Après : la lambda Francfort répond {&quot;age&quot;: 69}" width="100%">
   <br>
   <em>Après : la lambda Francfort répond {"age": 69}</em>
 </p>
@@ -241,19 +241,19 @@ Les scripts zippent ce fichier unique et l'envoient sur S3 (`upload_source_code`
 | Francfort | `{"uid": "uid1"}` | `{"age": 45}` |
 
 <p align="center">
-  <img src="captures/q13-update-zips.png" alt="update.py : configuration, zip du code source unique et mise à jour du code des deux lambdas" width="800">
+  <img src="captures/q13-update-zips.png" alt="update.py : configuration, zip du code source unique et mise à jour du code des deux lambdas" width="100%">
   <br>
   <em>update.py : configuration, zip du code source unique et mise à jour du code des deux lambdas</em>
 </p>
 
 <p align="center">
-  <img src="captures/q13-nouveau-test-paris.png" alt="Lambda Paris avec {&quot;uid&quot;: &quot;uid42&quot;} : réponse {&quot;age&quot;: 50}" width="800">
+  <img src="captures/q13-nouveau-test-paris.png" alt="Lambda Paris avec {&quot;uid&quot;: &quot;uid42&quot;} : réponse {&quot;age&quot;: 50}" width="100%">
   <br>
   <em>Lambda Paris avec {"uid": "uid42"} : réponse {"age": 50}</em>
 </p>
 
 <p align="center">
-  <img src="captures/q13-francfurt-uid1.png" alt="Lambda Francfort avec {&quot;uid&quot;: &quot;uid1&quot;} : réponse {&quot;age&quot;: 45}, l'uid en entrée est bien utilisé" width="800">
+  <img src="captures/q13-francfurt-uid1.png" alt="Lambda Francfort avec {&quot;uid&quot;: &quot;uid1&quot;} : réponse {&quot;age&quot;: 45}, l'uid en entrée est bien utilisé" width="100%">
   <br>
   <em>Lambda Francfort avec {"uid": "uid1"} : réponse {"age": 45}, l'uid en entrée est bien utilisé</em>
 </p>
@@ -271,13 +271,13 @@ Chaque suppression est précédée d'une vérification d'existence (`lambda_exis
 Test sur Francfort : `python delete.py config/frankfurt.json` supprime la lambda, 2 objets et le bucket ; un second lancement n'affiche que "rien a supprimer", sans erreur.
 
 <p align="center">
-  <img src="captures/q14-supression.png" alt="Suppression des ressources de Francfort, puis second lancement sans erreur" width="800">
+  <img src="captures/q14-supression.png" alt="Suppression des ressources de Francfort, puis second lancement sans erreur" width="100%">
   <br>
   <em>Suppression des ressources de Francfort, puis second lancement sans erreur</em>
 </p>
 
 <p align="center">
-  <img src="captures/q14-frankfurt-supprime.png" alt="Console Lambda Francfort : seule reste la lambda Tp1 du TP précédent" width="800">
+  <img src="captures/q14-frankfurt-supprime.png" alt="Console Lambda Francfort : seule reste la lambda Tp1 du TP précédent" width="100%">
   <br>
   <em>Console Lambda Francfort : seule reste la lambda Tp1 du TP précédent</em>
 </p>
@@ -310,7 +310,7 @@ Les vérifications sont des helpers réutilisables dans `helpers.py`. `tests.py`
 Paris : tout est OK ; Francfort (supprimé en Q14) : tout est KO.
 
 <p align="center">
-  <img src="captures/q16-tests.png" alt="tests.py : Paris entièrement OK, Francfort entièrement KO" width="800">
+  <img src="captures/q16-tests.png" alt="tests.py : Paris entièrement OK, Francfort entièrement KO" width="100%">
   <br>
   <em>tests.py : Paris entièrement OK, Francfort entièrement KO</em>
 </p>

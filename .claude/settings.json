@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(python *)",
+      "Bash(python3 *)",
+      "Bash(uv *)",
+      "Bash(pip *)",
+      "Bash(pip3 *)",
+      "Bash(aws *)",
+      "Bash(terraform *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Edit(./tp*/**)",
+      "Edit(./**/AGENTS.md)",
+      "Edit(./**/CLAUDE.md)",
+      "Edit(./**/GEMINI.md)",
+      "Edit(./.claude/**)",
+      "Read(~/.aws/**)",
+      "Edit(~/.aws/**)",
+      "Read(./**/*.csv)",
+      "Read(./**/.env)"
+    ]
+  }
+}

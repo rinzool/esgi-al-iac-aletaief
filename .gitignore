@@ -1,0 +1,22 @@
+# AWS credentials: they belong in ~/.aws/credentials, never in the repository
+.aws/
+credentials
+*.csv
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store

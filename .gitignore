@@ -13,6 +13,7 @@ venv/
 
 # Terraform
 .terraform/
+*.tfstate.backup
 
 # Editors and OS
 .idea/

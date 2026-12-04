@@ -37,4 +37,24 @@ Le code est ensuite reformaté avec `terraform fmt`.
 
 ### Q4
 
-Création de `exo1/app.py` avec le contenu fourni (fonction `handler` qui renvoie `{"message": "It works!"}`), puis de l'archive `exo1/app.zip` qui contient uniquement ce fichier, à sa racine :
+Création de `exo1/app.py` avec le contenu fourni (fonction `handler` qui renvoie `{"message": "It works!"}`), puis de l'archive `exo1/app.zip` qui contient uniquement ce fichier, à sa racine .
+
+### Q5
+
+Création de `exo1/lambda.tf` avec une ressource `aws_lambda_function` :
+
+- nom : `EsgiAlM2ALetaiefTp3Exo1` 
+- rôle : `aws_iam_role.lambda_role.arn` 
+- handler `app.handler`, runtime `python3.13` 
+- code source : l'archive `app.zip` (`filename`) 
+- tags `school = esgi`, `promotion = al-m2`, `user = ALetaief`.
+
+`terraform apply` ne crée que la lambda (`Plan: 1 to add`). La lambda est bien visible sur AWS.
+
+<p align="center">
+  <img src="captures/q5-lambda.png" alt="Lambda EsgiAlM2ALetaiefTp3Exo1 créée par Terraform à Paris" width="100%">
+  <br>
+  <em>Lambda EsgiAlM2ALetaiefTp3Exo1 créée par Terraform à Paris</em>
+</p>
+
+J'ai ajouté `source_code_hash = filebase64sha256("app.zip")` : sans cette empreinte, car de ce que j'ai compris Terraform ne compare que le nom `app.zip` et ne redéploierait pas le code si le contenu du zip changeait :) 

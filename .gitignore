@@ -13,8 +13,6 @@ venv/
 
 # Terraform
 .terraform/
-*.tfstate
-*.tfstate.*
 
 # Editors and OS
 .idea/

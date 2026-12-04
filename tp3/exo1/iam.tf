@@ -13,10 +13,4 @@ resource "aws_iam_role" "lambda_role" {
       },
     ]
   })
-
-  tags = {
-    school    = "esgi"
-    promotion = "al-m2"
-    user      = "ALetaief"
-  }
 }

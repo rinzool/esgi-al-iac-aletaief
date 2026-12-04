@@ -58,3 +58,20 @@ Création de `exo1/lambda.tf` avec une ressource `aws_lambda_function` :
 </p>
 
 J'ai ajouté `source_code_hash = filebase64sha256("app.zip")` : sans cette empreinte, car de ce que j'ai compris Terraform ne compare que le nom `app.zip` et ne redéploierait pas le code si le contenu du zip changeait :) 
+
+
+### Q6
+
+Ajout des tags habituels dans `default_tags` du provider (`version.tf`) et suppression des blocs `tags` de la lambda et du rôle IAM.
+
+<p align="center">
+  <img src="captures/q6-plan.png" alt="Plan Terraform : suppression des tags de la ressource, tags_all inchangé" width="100%">
+  <br>
+  <em>Plan Terraform : suppression des tags de la ressource, tags_all inchangé</em>
+</p>
+
+<p align="center">
+  <img src="captures/q6-tags.png" alt="Tags toujours présents sur AWS après l'apply" width="100%">
+  <br>
+  <em>Tags toujours présents sur AWS après l'apply</em>
+</p>

@@ -8,10 +8,4 @@ resource "aws_lambda_function" "lambda" {
   # Archive zip construite en Q4
   filename         = "app.zip"
   source_code_hash = filebase64sha256("app.zip") # expliqué en reponses.md
-
-  tags = {
-    school    = "esgi"
-    promotion = "al-m2"
-    user      = "ALetaief"
-  }
 }

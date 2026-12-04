@@ -64,6 +64,9 @@ J'ai ajouté `source_code_hash = filebase64sha256("app.zip")` : sans cette empre
 
 Ajout des tags habituels dans `default_tags` du provider (`version.tf`) et suppression des blocs `tags` de la lambda et du rôle IAM.
 
+- `tags` : les tags déclarés directement dans la ressource. Ils passent bien de 3 tags à aucun, d'où la différence affichée par le plan 
+- `tags_all` : tous les tags effectifs de la ressource, y compris ceux hérités des `default_tags` du provider. Il reste identique, car les mêmes tags sont maintenant fournis par le provider.
+
 <p align="center">
   <img src="captures/q6-plan.png" alt="Plan Terraform : suppression des tags de la ressource, tags_all inchangé" width="100%">
   <br>

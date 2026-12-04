@@ -34,3 +34,7 @@ Le code est ensuite reformaté avec `terraform fmt`.
   <br>
   <em>Rôle IAM EsgiAlM2LambdaALetaiefTp3Exo1 créé par Terraform, entité de confiance : AWS Service lambda</em>
 </p>
+
+### Q4
+
+Création de `exo1/app.py` avec le contenu fourni (fonction `handler` qui renvoie `{"message": "It works!"}`), puis de l'archive `exo1/app.zip` qui contient uniquement ce fichier, à sa racine :

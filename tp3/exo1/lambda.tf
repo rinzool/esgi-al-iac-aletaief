@@ -3,7 +3,7 @@ resource "aws_lambda_function" "lambda" {
   function_name = "EsgiAlM2ALetaiefTp3Exo1"
   role          = aws_iam_role.lambda_role.arn
   handler       = "app.handler"
-  runtime       = "python3.13"
+  runtime       = "python3.14"
 
   # Archive zip construite en Q4
   filename         = "app.zip"

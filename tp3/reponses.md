@@ -78,3 +78,14 @@ Ajout des tags habituels dans `default_tags` du provider (`version.tf`) et suppr
   <br>
   <em>Tags toujours présents sur AWS après l'apply</em>
 </p>
+
+
+### Q7
+
+Passage de la lambda en Python 3.14 en modifiant uniquement `runtime = "python3.14"` dans `lambda.tf`, puis `terraform apply`.
+
+<p align="center">
+  <img src="captures/q7-runtime.png" alt="Lambda EsgiAlM2ALetaiefTp3Exo1 passée en Python 3.14" width="100%">
+  <br>
+  <em>Lambda EsgiAlM2ALetaiefTp3Exo1 passée en Python 3.14 par terraform apply</em>
+</p>
